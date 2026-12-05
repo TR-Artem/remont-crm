@@ -6,6 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import Modal from "@/components/Modal";
 import BranchSelect from "@/components/BranchSelect";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { useThemeColors } from "@/lib/use-theme-colors";
 import { CASH_TX_LABELS, type CashTxType, type Role } from "@/lib/domain";
 
 interface TxDTO {
@@ -20,6 +21,15 @@ interface TxDTO {
 }
 
 export default function AccountingPage() {
+  const chart = useThemeColors({
+    text: "--text-2",
+    ink: "--ink",
+    hair: "--hair",
+    card: "--card",
+    moss: "--moss-text",
+    clay: "--clay-text",
+    plum: "--plum-text",
+  });
   const { data: session } = useSession();
   const role = session?.user?.role as Role | undefined;
 
@@ -97,7 +107,7 @@ export default function AccountingPage() {
             </div>
             <div className="card p-4">
               <p className="text-xs text-text-secondary">Зарплаты мастеров</p>
-              <p className="mt-1 text-xl font-semibold" style={{ color: "#6B4062" }}>
+              <p className="mt-1 text-xl font-semibold" style={{ color: "var(--plum-text)" }}>
                 {totals.salary} ₽
               </p>
             </div>
@@ -111,12 +121,12 @@ export default function AccountingPage() {
             <h3 className="mb-3 text-sm font-semibold text-text-secondary">Динамика кассы по дням</h3>
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={chartData}>
-                <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="income" fill="#4A6B2F" name="Приход" />
-                <Bar dataKey="expense" fill="#A4402A" name="Расход" />
-                <Bar dataKey="salary" fill="#6B4062" name="Зарплаты" />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: chart.text }} stroke={chart.hair} />
+                <YAxis tick={{ fill: chart.text }} stroke={chart.hair} />
+                <Tooltip contentStyle={{ background: chart.card, border: `1px solid ${chart.hair}`, borderRadius: 2 }} labelStyle={{ color: chart.ink }} />
+                <Bar dataKey="income" fill={chart.moss} name="Приход" />
+                <Bar dataKey="expense" fill={chart.clay} name="Расход" />
+                <Bar dataKey="salary" fill={chart.plum} name="Зарплаты" />
               </BarChart>
             </ResponsiveContainer>
           </div>

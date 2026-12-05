@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
-// Палитра «бумага и графит»: тёплый фон вместо белого, графит вместо чёрного,
-// один акцент — ельник. Имена токенов сохранены, поэтому все экраны переехали на новую тему.
+// Цвета читаются из CSS-переменных (app/globals.css): светлая и тёмная тема
+// переключаются атрибутом data-theme на <html>, без пересборки классов.
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,47 +10,47 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#1F2421",
-        paper: "#F3EEE4",
-        hair: "#D8CFBE",
+        ink: "var(--ink)",
+        paper: "var(--paper)",
+        hair: "var(--hair)",
         sidebar: {
-          DEFAULT: "#1F2421",
-          card: "#2A302C",
+          DEFAULT: "var(--ink)",
+          card: "var(--card)",
         },
         accent: {
-          DEFAULT: "#2F5D4E",
-          light: "#E3EBE4",
+          DEFAULT: "var(--accent)",
+          light: "var(--accent-soft)",
         },
         surface: {
-          DEFAULT: "#F3EEE4",
-          card: "#FBF8F2",
-          border: "#D8CFBE",
-          muted: "#EAE4D8",
+          DEFAULT: "var(--paper)",
+          card: "var(--card)",
+          border: "var(--hair)",
+          muted: "var(--muted)",
         },
         text: {
-          DEFAULT: "#1F2421",
-          secondary: "#5E5B52",
-          muted: "#8E8A7E",
+          DEFAULT: "var(--ink)",
+          secondary: "var(--text-2)",
+          muted: "var(--text-3)",
         },
         success: {
-          DEFAULT: "#4A6B2F",
-          light: "#E6EDD9",
+          DEFAULT: "var(--moss-text)",
+          light: "var(--moss-bg)",
         },
         warning: {
-          DEFAULT: "#9A6A14",
-          light: "#F5EAD0",
+          DEFAULT: "var(--ochre-text)",
+          light: "var(--ochre-bg)",
         },
         danger: {
-          DEFAULT: "#A4402A",
-          light: "#F4E1D9",
+          DEFAULT: "var(--clay-text)",
+          light: "var(--clay-bg)",
         },
         master: {
-          DEFAULT: "#6B4062",
-          light: "#EEE3EC",
+          DEFAULT: "var(--plum-text)",
+          light: "var(--plum-bg)",
         },
         slate: {
-          DEFAULT: "#3E566E",
-          light: "#E4EAF0",
+          DEFAULT: "var(--slate-text)",
+          light: "var(--slate-bg)",
         },
       },
       borderRadius: {

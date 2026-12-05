@@ -103,8 +103,8 @@ export default function CloseRequestModal({
             className="flex-1 rounded-btn border px-3 py-2 text-sm font-semibold transition-colors"
             style={
               closeStatus === "done"
-                ? { backgroundColor: "#E6EDD9", color: "#4A6B2F", borderColor: "#4A6B2F" }
-                : { backgroundColor: "#FBF8F2", color: "#5E5B52", borderColor: "#D8CFBE" }
+                ? { backgroundColor: "var(--moss-bg)", color: "var(--moss-text)", borderColor: "var(--moss-text)" }
+                : { backgroundColor: "var(--card)", color: "var(--text-2)", borderColor: "var(--hair)" }
             }
           >
             ✓ Готово
@@ -115,8 +115,8 @@ export default function CloseRequestModal({
             className="flex-1 rounded-btn border px-3 py-2 text-sm font-semibold transition-colors"
             style={
               closeStatus === "refused"
-                ? { backgroundColor: "#F4E1D9", color: "#A4402A", borderColor: "#A4402A" }
-                : { backgroundColor: "#FBF8F2", color: "#5E5B52", borderColor: "#D8CFBE" }
+                ? { backgroundColor: "var(--clay-bg)", color: "var(--clay-text)", borderColor: "var(--clay-text)" }
+                : { backgroundColor: "var(--card)", color: "var(--text-2)", borderColor: "var(--hair)" }
             }
           >
             или «Отказ»
@@ -151,7 +151,7 @@ export default function CloseRequestModal({
           {amountNum > 0 && (
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div className="rounded-btn bg-success-light p-2 text-success">В кассу (фирма): {companyShare} ₽</div>
-              <div className="rounded-btn p-2" style={{ backgroundColor: "#EEE3EC", color: "#6B4062" }}>
+              <div className="rounded-btn p-2" style={{ backgroundColor: "var(--plum-bg)", color: "var(--plum-text)" }}>
                 Мастеру: {masterShare} ₽
               </div>
             </div>

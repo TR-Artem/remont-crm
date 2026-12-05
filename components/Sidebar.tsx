@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useState } from "react";
 import { ROLE_LABELS, formatShortName, type Role } from "@/lib/domain";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const ALL_ITEMS: { href: string; label: string; roles: Role[] }[] = [
   { href: "/requests", label: "Заявки", roles: ["callcenter", "admin", "director", "regional_director"] },
@@ -62,12 +63,15 @@ export default function Sidebar({ role, userName }: { role: Role; userName: stri
     <div className="mt-auto pt-8 text-sm">
       <p className="eyebrow">{ROLE_LABELS[role]}</p>
       <p className="mt-1 font-semibold text-ink">{formatShortName(userName)}</p>
-      <button
-        onClick={() => signOut({ callbackUrl: "/login" })}
-        className="link-ink mt-3 text-sm text-text-secondary hover:text-ink"
-      >
-        Выйти
-      </button>
+      <div className="mt-3 flex flex-col items-start gap-2">
+        <ThemeToggle />
+        <button
+          onClick={() => signOut({ callbackUrl: "/login" })}
+          className="link-ink text-sm text-text-secondary hover:text-ink"
+        >
+          Выйти
+        </button>
+      </div>
     </div>
   );
 

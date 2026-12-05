@@ -41,12 +41,12 @@ export const STATUS_LABELS: Record<Status, string> = {
 
 // Каждый статус — свой цвет из палитры «бумага и графит»: охра, сланец, ельник, слива, глина, мох.
 export const STATUS_COLORS: Record<Status, { bg: string; text: string }> = {
-  waiting: { bg: "#F5EAD0", text: "#7A5410" },
-  on_the_way: { bg: "#E4EAF0", text: "#3E566E" },
-  in_progress: { bg: "#E3EBE4", text: "#2F5D4E" },
-  in_progress_complex: { bg: "#EEE3EC", text: "#6B4062" },
-  refused: { bg: "#F4E1D9", text: "#A4402A" },
-  done: { bg: "#E6EDD9", text: "#4A6B2F" },
+  waiting: { bg: "var(--ochre-bg)", text: "var(--ochre-text)" },
+  on_the_way: { bg: "var(--slate-bg)", text: "var(--slate-text)" },
+  in_progress: { bg: "var(--accent-soft)", text: "var(--accent)" },
+  in_progress_complex: { bg: "var(--plum-bg)", text: "var(--plum-text)" },
+  refused: { bg: "var(--clay-bg)", text: "var(--clay-text)" },
+  done: { bg: "var(--moss-bg)", text: "var(--moss-text)" },
 };
 
 // Статусы, которые закрывают заявку и требуют модалку закрытия (2.4)
@@ -69,11 +69,11 @@ export const AD_TYPE_ICONS: Record<AdType, string> = {
   other: "📢",
 };
 export const AD_TYPE_COLORS: Record<AdType, { bg: string; text: string }> = {
-  avito: { bg: "#E3EBE4", text: "#2F5D4E" },
-  flyers: { bg: "#F5EAD0", text: "#9A6A14" },
-  stickers: { bg: "#EEE3EC", text: "#6B4062" },
-  posters: { bg: "#E6EDD9", text: "#4A6B2F" },
-  other: { bg: "#EAE4D8", text: "#5E5B52" },
+  avito: { bg: "var(--accent-soft)", text: "var(--accent)" },
+  flyers: { bg: "var(--ochre-bg)", text: "var(--ochre-text)" },
+  stickers: { bg: "var(--plum-bg)", text: "var(--plum-text)" },
+  posters: { bg: "var(--moss-bg)", text: "var(--moss-text)" },
+  other: { bg: "var(--muted)", text: "var(--text-2)" },
 };
 /** Онлайн/печать — вспомогательная метка для карточек источников (не хранится отдельно в БД) */
 export function adTypeChannel(type: AdType): "Онлайн" | "Печать" {

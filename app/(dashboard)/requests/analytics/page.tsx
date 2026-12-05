@@ -74,19 +74,19 @@ export default function RequestsAnalyticsPage() {
               <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">Всего заявок</p>
               <p className="mt-1 text-2xl font-semibold text-text">{data.total}</p>
             </div>
-            <div className="card p-4" style={{ backgroundColor: "#E6EDD9", borderColor: "transparent" }}>
+            <div className="card p-4" style={{ backgroundColor: "var(--moss-bg)", borderColor: "transparent" }}>
               <p className="text-xs font-medium uppercase tracking-wide text-success">Закрыто «Готово»</p>
               <p className="mt-1 text-2xl font-semibold text-success">
                 {data.done.count} <span className="text-sm font-normal">· {data.done.percent}%</span>
               </p>
             </div>
-            <div className="card p-4" style={{ backgroundColor: "#F4E1D9", borderColor: "transparent" }}>
+            <div className="card p-4" style={{ backgroundColor: "var(--clay-bg)", borderColor: "transparent" }}>
               <p className="text-xs font-medium uppercase tracking-wide text-danger">«Отказ»</p>
               <p className="mt-1 text-2xl font-semibold text-danger">
                 {data.refused.count} <span className="text-sm font-normal">· {data.refused.percent}%</span>
               </p>
             </div>
-            <div className="card p-4" style={{ backgroundColor: "#F5EAD0", borderColor: "transparent" }}>
+            <div className="card p-4" style={{ backgroundColor: "var(--ochre-bg)", borderColor: "transparent" }}>
               <p className="text-xs font-medium uppercase tracking-wide text-warning">В работе / в пути</p>
               <p className="mt-1 text-2xl font-semibold text-warning">
                 {inProgressTotal} <span className="text-sm font-normal">· {inProgressPercent}%</span>
@@ -134,7 +134,7 @@ export default function RequestsAnalyticsPage() {
                         <div className="h-3 flex-1 rounded-[2px] bg-surface">
                           <div
                             className="h-3 rounded-[2px]"
-                            style={{ width: `${(r.count / maxReasonCount) * 100}%`, backgroundColor: "#A4402A" }}
+                            style={{ width: `${(r.count / maxReasonCount) * 100}%`, backgroundColor: "var(--clay-text)" }}
                           />
                         </div>
                         <span className="w-8 text-right text-sm font-medium text-text">{r.count}</span>

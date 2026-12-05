@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import PageHeader from "@/components/PageHeader";
 import BranchSelect from "@/components/BranchSelect";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { useThemeColors } from "@/lib/use-theme-colors";
 import type { Role } from "@/lib/domain";
 
 interface RankingItem {
@@ -22,9 +23,21 @@ interface AnalyticsData {
   worst: RankingItem | null;
 }
 
-const PIE_COLORS = ["#2F5D4E", "#6B4062", "#4A6B2F", "#9A6A14", "#A4402A", "#8E8A7E", "#2F5D4E"];
+const PIE_VARS = ["--accent", "--plum-text", "--moss-text", "--ochre-text", "--clay-text", "--text-3", "--accent"];
+const PIE_KEYS = ["c0", "c1", "c2", "c3", "c4", "c5", "c6"] as const;
 
 export default function AdsAnalyticsPage() {
+  const pie = useThemeColors({
+    c0: "--accent",
+    c1: "--plum-text",
+    c2: "--moss-text",
+    c3: "--ochre-text",
+    c4: "--clay-text",
+    c5: "--text-3",
+    c6: "--accent",
+    card: "--card",
+    hair: "--hair",
+  });
   const { data: session } = useSession();
   const role = session?.user?.role as Role | undefined;
 
@@ -103,7 +116,7 @@ export default function AdsAnalyticsPage() {
                           className="h-3 rounded-[2px]"
                           style={{
                             width: `${(r.calls / maxCalls) * 100}%`,
-                            backgroundColor: PIE_COLORS[i % PIE_COLORS.length],
+                            backgroundColor: `var(${PIE_VARS[i % PIE_VARS.length]})`,
                           }}
                         />
                       </div>
@@ -122,10 +135,10 @@ export default function AdsAnalyticsPage() {
                     <PieChart>
                       <Pie data={data.ranking} dataKey="calls" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={1}>
                         {data.ranking.map((_, i) => (
-                          <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                          <Cell key={i} fill={pie[PIE_KEYS[i % PIE_KEYS.length]]} />
                         ))}
                       </Pie>
-                      <Tooltip />
+                      <Tooltip contentStyle={{ background: pie.card, border: "1px solid " + pie.hair, borderRadius: 2 }} />
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -137,7 +150,7 @@ export default function AdsAnalyticsPage() {
                     <li key={r.id} className="flex items-center gap-1.5">
                       <span
                         className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
-                        style={{ backgroundColor: PIE_COLORS[i % PIE_COLORS.length] }}
+                        style={{ backgroundColor: `var(${PIE_VARS[i % PIE_VARS.length]})` }}
                       />
                       <span className="text-text-secondary">
                         {r.name} — {r.share}%
@@ -210,8 +223,8 @@ function StatCard({
   sub?: string;
   accent?: "success" | "danger";
 }) {
-  const color = accent === "success" ? "#4A6B2F" : accent === "danger" ? "#A4402A" : "#1F2421";
-  const bg = accent === "success" ? "#E6EDD9" : accent === "danger" ? "#F4E1D9" : undefined;
+  const color = accent === "success" ? "var(--moss-text)" : accent === "danger" ? "var(--clay-text)" : "var(--ink)";
+  const bg = accent === "success" ? "var(--moss-bg)" : accent === "danger" ? "var(--clay-bg)" : undefined;
   return (
     <div className="card p-4" style={bg ? { backgroundColor: bg, borderColor: "transparent" } : undefined}>
       <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">{label}</p>

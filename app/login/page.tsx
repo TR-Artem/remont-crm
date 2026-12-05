@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { DEMO_PASSWORDS } from "@/prisma/demo-passwords";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const DEMO_ACCOUNTS = [
   { login: "director", role: "Директор", note: "видит кассу, рекламу и всю команду" },
@@ -47,7 +48,10 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen flex-1 md:grid-cols-[1.15fr_1fr]">
       <section className="flex flex-col justify-between border-b border-hair px-6 py-8 md:border-b-0 md:border-r md:px-14 md:py-12">
-        <p className="font-display text-xl italic tracking-[-0.02em]">РемонтCRM</p>
+        <div className="flex items-center justify-between gap-4">
+          <p className="font-display text-xl italic tracking-[-0.02em]">РемонтCRM</p>
+          <ThemeToggle />
+        </div>
 
         <div className="mt-20 md:mt-0">
           <p className="eyebrow">Журнал заявок</p>
