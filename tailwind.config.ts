@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+// Цвета читаются из CSS-переменных (app/globals.css): светлая и тёмная тема
+// переключаются атрибутом data-theme на <html>, без пересборки классов.
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,47 +10,53 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ink: "var(--ink)",
+        paper: "var(--paper)",
+        hair: "var(--hair)",
+        "row-hover": "var(--row-hover)",
         sidebar: {
-          DEFAULT: "#1C2333",
-          card: "#2A3348",
+          DEFAULT: "var(--ink)",
+          card: "var(--card)",
         },
         accent: {
-          DEFAULT: "#2F6FED",
-          light: "#E7F0FF",
+          DEFAULT: "var(--accent)",
+          light: "var(--accent-soft)",
         },
         surface: {
-          DEFAULT: "#F5F7FB",
-          card: "#FFFFFF",
-          border: "#E2E5EC",
+          DEFAULT: "var(--paper)",
+          card: "var(--card)",
+          border: "var(--hair)",
+          muted: "var(--muted)",
         },
         text: {
-          DEFAULT: "#1C2333",
-          secondary: "#6B7280",
-          muted: "#9AA1B0",
+          DEFAULT: "var(--ink)",
+          secondary: "var(--text-2)",
+          muted: "var(--text-3)",
         },
         success: {
-          DEFAULT: "#1CA05C",
-          light: "#E5F8EE",
+          DEFAULT: "var(--moss-text)",
+          light: "var(--moss-bg)",
         },
         warning: {
-          DEFAULT: "#B8860B",
-          light: "#FFF4DE",
+          DEFAULT: "var(--ochre-text)",
+          light: "var(--ochre-bg)",
         },
         danger: {
-          DEFAULT: "#DC2626",
-          light: "#FDEAEA",
+          DEFAULT: "var(--clay-text)",
+          light: "var(--clay-bg)",
         },
         master: {
-          DEFAULT: "#6D3FE0",
-          light: "#E9E4FF",
+          DEFAULT: "var(--plum-text)",
+          light: "var(--plum-bg)",
+        },
+        slate: {
+          DEFAULT: "var(--slate-text)",
+          light: "var(--slate-bg)",
         },
       },
-      fontFamily: {
-        sans: ["Inter", "system-ui", "Arial", "sans-serif"],
-      },
       borderRadius: {
-        card: "12px",
-        btn: "8px",
+        card: "2px",
+        btn: "2px",
       },
     },
   },

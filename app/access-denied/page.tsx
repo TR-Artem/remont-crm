@@ -9,7 +9,7 @@ export default async function AccessDeniedPage() {
   return (
     <div className="flex flex-1 items-center justify-center bg-surface px-4">
       <div className="card max-w-sm p-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-danger-light text-2xl text-danger">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[2px] bg-danger-light text-2xl text-danger">
           ⛔
         </div>
         <h1 className="text-lg font-semibold text-text">Доступ ограничен</h1>

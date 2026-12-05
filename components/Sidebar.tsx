@@ -5,31 +5,17 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useState } from "react";
 import { ROLE_LABELS, formatShortName, type Role } from "@/lib/domain";
+import ThemeToggle from "@/components/ThemeToggle";
 
-const ALL_ITEMS: { href: string; label: string; icon: string; roles: Role[] }[] = [
-  { href: "/requests", label: "Заявки", icon: "📋", roles: ["callcenter", "admin", "director", "regional_director"] },
-  {
-    href: "/requests/analytics",
-    label: "Аналитика заявок",
-    icon: "📊",
-    roles: ["director", "regional_director"],
-  },
-  { href: "/ads/sources", label: "Реклама", icon: "📢", roles: ["admin", "director", "regional_director"] },
-  { href: "/ads/reports", label: "Отчёты по рекламе", icon: "🗒️", roles: ["admin", "director", "regional_director"] },
-  {
-    href: "/ads/analytics",
-    label: "Аналитика рекламы",
-    icon: "📈",
-    roles: ["admin", "director", "regional_director"],
-  },
-  { href: "/accounting", label: "Бухгалтерия", icon: "💰", roles: ["director", "regional_director"] },
-  {
-    href: "/chat",
-    label: "Чат",
-    icon: "💬",
-    roles: ["master", "callcenter", "admin", "director", "regional_director"],
-  },
-  { href: "/employees", label: "Сотрудники", icon: "👥", roles: ["director", "regional_director"] },
+const ALL_ITEMS: { href: string; label: string; roles: Role[] }[] = [
+  { href: "/requests", label: "Заявки", roles: ["callcenter", "admin", "director", "regional_director"] },
+  { href: "/requests/analytics", label: "Аналитика заявок", roles: ["director", "regional_director"] },
+  { href: "/ads/sources", label: "Реклама", roles: ["admin", "director", "regional_director"] },
+  { href: "/ads/reports", label: "Отчёты по рекламе", roles: ["admin", "director", "regional_director"] },
+  { href: "/ads/analytics", label: "Аналитика рекламы", roles: ["admin", "director", "regional_director"] },
+  { href: "/accounting", label: "Бухгалтерия", roles: ["director", "regional_director"] },
+  { href: "/chat", label: "Чат", roles: ["master", "callcenter", "admin", "director", "regional_director"] },
+  { href: "/employees", label: "Сотрудники", roles: ["director", "regional_director"] },
 ];
 
 export default function Sidebar({ role, userName }: { role: Role; userName: string }) {
@@ -37,76 +23,93 @@ export default function Sidebar({ role, userName }: { role: Role; userName: stri
   const [open, setOpen] = useState(false);
   const items = ALL_ITEMS.filter((i) => i.roles.includes(role));
 
-  const content = (
-    <>
-      <div className="px-5 py-5">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">
-            Р
-          </div>
-          <span className="text-base font-semibold text-white">РемонтCRM</span>
-          <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/60">
-            демо
-          </span>
-        </div>
-      </div>
-      <nav className="flex-1 space-y-1 px-3">
-        {items.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(item.href + "/");
+  // Подсвечиваем только самый точный раздел: /requests/analytics не должен
+  // заодно подсвечивать «Заявки», хотя путь и начинается с /requests.
+  const activeHref = items
+    .filter((i) => pathname === i.href || pathname.startsWith(i.href + "/"))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
+  const brand = (
+    <div className="flex items-baseline gap-3">
+      <Link href="/requests" className="font-display text-2xl italic leading-none tracking-[-0.02em] text-ink">
+        РемонтCRM
+      </Link>
+      <span className="pill tone-ochre">демо</span>
+    </div>
+  );
+
+  const nav = (
+    <nav aria-label="Разделы" className="mt-10">
+      <ol className="border-t border-hair">
+        {items.map((item, index) => {
+          const active = item.href === activeHref;
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                active ? "bg-accent text-white" : "text-white/70 hover:bg-sidebar-card hover:text-white"
-              }`}
-            >
-              <span>{item.icon}</span>
-              <span>{item.label}</span>
-            </Link>
+            <li key={item.href} className="relative border-b border-hair">
+              {active && (
+                <span aria-hidden className="absolute -left-7 top-0 bottom-0 hidden w-[2px] bg-accent md:block" />
+              )}
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={active ? "page" : undefined}
+                className={`group flex items-baseline gap-4 py-3 text-[15px] transition-colors ${
+                  active ? "font-semibold text-accent" : "text-text-secondary hover:text-ink"
+                }`}
+              >
+                <span className={`font-display text-xs tabular ${active ? "text-accent" : "text-text-muted"}`}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="link-ink">{item.label}</span>
+              </Link>
+            </li>
           );
         })}
-      </nav>
-      <div className="border-t border-white/10 px-5 py-4">
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-white">
-            {userName.trim()[0]?.toUpperCase()}
-          </span>
-          <p className="truncate text-xs text-white/70">
-            {ROLE_LABELS[role]}: {formatShortName(userName)}
-          </p>
-        </div>
+      </ol>
+    </nav>
+  );
+
+  const footer = (
+    <div className="mt-auto pt-8 text-sm">
+      <p className="eyebrow">{ROLE_LABELS[role]}</p>
+      <p className="mt-1 font-semibold text-ink">{formatShortName(userName)}</p>
+      <div className="mt-3 flex flex-col items-start gap-2">
+        <ThemeToggle />
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="mt-2 text-xs font-medium text-white/50 hover:text-white"
+          className="link-ink text-sm text-text-secondary hover:text-ink"
         >
           Выйти
         </button>
       </div>
-    </>
+    </div>
   );
 
   return (
     <>
-      {/* Mobile top bar */}
-      <div className="flex items-center justify-between bg-sidebar px-4 py-3 md:hidden">
-        <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-bold text-white">
-            Р
-          </div>
-          <span className="text-sm font-semibold text-white">РемонтCRM</span>
-        </div>
-        <button onClick={() => setOpen(!open)} className="text-white text-xl leading-none">
-          ☰
+      {/* Мобильная шапка: тот же бренд, меню раскрывается списком с линиями */}
+      <div className="flex items-center justify-between border-b border-hair px-5 py-4 md:hidden">
+        {brand}
+        <button
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="link-ink text-sm font-semibold text-ink"
+        >
+          {open ? "Закрыть" : "Меню"}
         </button>
       </div>
       {open && (
-        <div className="flex flex-col bg-sidebar pb-2 md:hidden">{content}</div>
+        <div className="flex flex-col border-b border-hair bg-paper px-5 pb-6 md:hidden">
+          {nav}
+          {footer}
+        </div>
       )}
 
-      {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-sidebar md:flex">{content}</aside>
+      {/* Десктоп: колонка с линией справа, без тёмного блока */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-hair px-7 py-9 md:flex">
+        {brand}
+        {nav}
+        {footer}
+      </aside>
     </>
   );
 }

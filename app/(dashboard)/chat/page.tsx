@@ -150,7 +150,7 @@ export default function ChatPage() {
                   <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                     <div
                       className={`max-w-xs rounded-2xl px-3 py-2 text-sm ${
-                        mine ? "bg-accent text-white" : "bg-surface text-text"
+                        mine ? "bg-accent text-surface-card" : "bg-surface text-text"
                       }`}
                     >
                       {!mine && selection.type === "group" && (

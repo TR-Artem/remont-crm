@@ -102,7 +102,7 @@ export default function EmployeesPage() {
         ) : (
           <div className="flex flex-wrap gap-2">
             {branches.map((b) => (
-              <span key={b.id} className="pill" style={{ backgroundColor: "#E7F0FF", color: "#2F6FED" }}>
+              <span key={b.id} className="pill" style={{ backgroundColor: "var(--accent-soft)", color: "var(--accent)" }}>
                 {b.name}
               </span>
             ))}

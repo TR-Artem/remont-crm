@@ -4,11 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { DEMO_PASSWORDS } from "@/prisma/demo-passwords";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const DEMO_ACCOUNTS = [
-  { login: "callcenter", role: "Колл-центр" },
-  { login: "master1", role: "Мастер" },
-  { login: "director", role: "Директор" },
+  { login: "director", role: "Директор", note: "видит кассу, рекламу и всю команду" },
+  { login: "callcenter", role: "Колл-центр", note: "принимает заявки и правит их первые сутки" },
+  { login: "master1", role: "Мастер", note: "получает задачи и пишет в общий чат" },
 ];
 
 export default function LoginPage() {
@@ -33,7 +34,7 @@ export default function LoginPage() {
     });
     setLoading(false);
     if (res?.error) {
-      setError("Неверный логин или пароль");
+      setError("Логин или пароль не подошли. Проверьте раскладку и попробуйте ещё раз.");
       return;
     }
     router.push("/");
@@ -41,92 +42,114 @@ export default function LoginPage() {
   }
 
   function handleDemoLogin(account: (typeof DEMO_ACCOUNTS)[number]) {
-    const demoPassword = DEMO_PASSWORDS[account.login] ?? "";
-    setLogin(account.login);
-    setPassword(demoPassword);
-    void doLogin(account.login, demoPassword);
+    void doLogin(account.login, DEMO_PASSWORDS[account.login] ?? "");
   }
 
   return (
-    <div className="flex flex-1 items-center justify-center bg-surface px-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-card bg-sidebar text-xl font-bold text-white">
-            Р
-          </div>
-          <h1 className="text-2xl font-semibold text-text">РемонтCRM</h1>
-          <p className="mt-1 text-sm text-text-secondary">Войдите, чтобы продолжить</p>
+    <div className="grid min-h-screen flex-1 md:grid-cols-[1.15fr_1fr]">
+      <section className="flex flex-col justify-between border-b border-hair px-6 py-8 md:border-b-0 md:border-r md:px-14 md:py-12">
+        <div className="flex items-center justify-between gap-4">
+          <p className="font-display text-xl italic tracking-[-0.02em]">РемонтCRM</p>
+          <ThemeToggle />
         </div>
 
-        <form onSubmit={handleSubmit} className="card space-y-4 p-6">
-          <div>
-            <label className="field-label">Логин</label>
-            <input
-              className="input"
-              value={login}
-              onChange={(e) => setLogin(e.target.value)}
-              placeholder="например, callcenter"
-              autoFocus
-              required
-            />
-          </div>
-          <div>
-            <label className="field-label">Пароль</label>
-            <input
-              className="input"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-          {error && (
-            <div className="rounded-btn bg-danger-light px-3 py-2 text-sm text-danger">{error}</div>
-          )}
-          <button type="submit" className="btn-primary w-full" disabled={loading}>
-            {loading ? "Входим…" : "Войти"}
-          </button>
-        </form>
-
-        <div className="card mt-4 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
-            Демо-доступы
-          </p>
-          <p className="mt-1 text-xs text-text-secondary">
-            Один клик — и вы в системе под выбранной ролью. Заявки, касса и реклама уже
-            заполнены тестовыми данными.
-          </p>
-          <div className="mt-3 grid gap-2">
-            {DEMO_ACCOUNTS.map((account) => (
-              <button
-                key={account.login}
-                type="button"
-                disabled={loading}
-                onClick={() => handleDemoLogin(account)}
-                className="flex items-center justify-between rounded-btn border border-border bg-white px-3 py-2 text-left text-sm text-text hover:border-accent hover:bg-accent-light disabled:opacity-60"
-              >
-                <span className="font-medium">Войти как {account.role.toLowerCase()}</span>
-                <span className="text-xs text-text-muted">{account.login}</span>
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-text-muted">
-            Пароли демо-аккаунтов открыты в <code>prisma/demo-passwords.ts</code>.
+        <div className="mt-20 md:mt-0">
+          <p className="eyebrow">Журнал заявок</p>
+          <h1 className="mt-5 font-display text-[44px] leading-[0.98] tracking-[-0.035em] text-ink md:text-[76px]">
+            От звонка
+            <br />
+            до <em className="text-accent">кассы</em>,
+            <br />
+            на одном экране.
+          </h1>
+          <p className="mt-8 max-w-md text-[17px] leading-relaxed text-text-secondary">
+            Колл-центр принимает звонок, мастер выезжает, администратор закрывает заявку с фото чека,
+            директор видит деньги. Всё в одной ленте.
           </p>
         </div>
 
-        <p className="mt-4 text-center text-xs text-text-muted">
-          Демо-проект · данные вымышленные ·{" "}
-          <a
-            href="https://github.com/TR-Artem/remont-crm"
-            target="_blank"
-            rel="noreferrer"
-            className="underline hover:text-text-secondary"
-          >
-            исходный код на GitHub
-          </a>
+        <p className="mt-16 text-xs text-text-muted md:mt-0">
+          Демо. Имена, адреса и суммы вымышлены.
         </p>
-      </div>
+      </section>
+
+      <section className="flex flex-col justify-center px-6 py-10 md:px-14">
+        <div className="w-full max-w-sm">
+          <form onSubmit={handleSubmit}>
+            <p className="eyebrow">Вход по логину</p>
+            <div className="mt-6 space-y-6">
+              <div>
+                <label className="field-label" htmlFor="login">Логин</label>
+                <input
+                  id="login"
+                  className="input"
+                  value={login}
+                  onChange={(e) => setLogin(e.target.value)}
+                  placeholder="например, callcenter"
+                  autoComplete="username"
+                  required
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="password">Пароль</label>
+                <input
+                  id="password"
+                  className="input"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
+            </div>
+            {error && <p className="mt-6 text-sm text-danger">{error}</p>}
+            <button type="submit" className="btn-primary mt-8 w-full" disabled={loading}>
+              {loading ? "Входим…" : "Войти"}
+            </button>
+          </form>
+
+          <div className="mt-14">
+            <p className="eyebrow">Или посмотрите глазами роли</p>
+            <ul className="mt-4 border-t border-hair">
+              {DEMO_ACCOUNTS.map((account) => (
+                <li key={account.login} className="border-b border-hair">
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={() => handleDemoLogin(account)}
+                    className="group flex w-full items-center justify-between gap-4 py-4 text-left disabled:opacity-50"
+                  >
+                    <span>
+                      <span className="link-ink font-display text-2xl tracking-[-0.02em] text-ink">
+                        {account.role}
+                      </span>
+                      <span className="mt-1 block text-sm text-text-secondary">{account.note}</span>
+                    </span>
+                    <span
+                      aria-hidden
+                      className="font-display text-xl text-text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
+                    >
+                      →
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-xs text-text-muted">
+              Исходный код на{" "}
+              <a
+                href="https://github.com/TR-Artem/remont-crm"
+                target="_blank"
+                rel="noreferrer"
+                className="link-ink text-text-secondary hover:text-ink"
+              >
+                GitHub
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

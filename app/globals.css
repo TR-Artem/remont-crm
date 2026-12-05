@@ -1,128 +1,266 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
-:root {
-  --background: #f5f7fb;
-  --foreground: #1c2333;
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-literata);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+/* Палитра. Светлая — по умолчанию; тёмная включается data-theme="dark" на <html>. */
+:root {
+  --paper: #f3eee4;
+  --card: #fbf8f2;
+  --hair: #d8cfbe;
+  --ink: #1f2421;
+  --text-2: #5e5b52;
+  --text-3: #8e8a7e;
+  --accent: #2f5d4e;
+  --accent-soft: #e3ebe4;
+  --muted: #eae4d8;
+  --row-hover: #f6f1e7;
+  --ochre-text: #7a5410;
+  --ochre-bg: #f5ead0;
+  --slate-text: #3e566e;
+  --slate-bg: #e4eaf0;
+  --plum-text: #6b4062;
+  --plum-bg: #eee3ec;
+  --clay-text: #a4402a;
+  --clay-bg: #f4e1d9;
+  --moss-text: #4a6b2f;
+  --moss-bg: #e6edd9;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #151916;
+  --card: #1d221f;
+  --hair: #343c36;
+  --ink: #ece7dc;
+  --text-2: #a9a597;
+  --text-3: #7f7b70;
+  --accent: #8cc2ae;
+  --accent-soft: #22332b;
+  --muted: #2a2f2b;
+  --row-hover: #252a26;
+  --ochre-text: #e3ba6e;
+  --ochre-bg: #3a2e16;
+  --slate-text: #a6bdd2;
+  --slate-bg: #243039;
+  --plum-text: #d7a9cd;
+  --plum-bg: #3a2a36;
+  --clay-text: #ec9a84;
+  --clay-bg: #3d2620;
+  --moss-text: #b2d28c;
+  --moss-bg: #2a3521;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--card);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Подпись над заголовком: мелкие заглавные с разреженной буквой, как в журнальной рубрике */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Подчёркивание, которое «вытягивается» слева направо при наведении */
+.link-ink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+}
+.link-ink:hover {
+  background-size: 100% 1px;
+}
+
+/* Метка: текст с квадратной точкой, без заливки-пилюли */
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
-  border-radius: 9999px;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 2px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
+  letter-spacing: 0.005em;
+}
+
+.tone-neutral { background: var(--muted); color: var(--text-2); }
+.tone-ochre { background: var(--ochre-bg); color: var(--ochre-text); }
+.tone-spruce { background: var(--accent-soft); color: var(--accent); }
+.tone-slate { background: var(--slate-bg); color: var(--slate-text); }
+.tone-plum { background: var(--plum-bg); color: var(--plum-text); }
+.tone-clay { background: var(--clay-bg); color: var(--clay-text); }
+.tone-moss { background: var(--moss-bg); color: var(--moss-text); }
+.tone-outline { background: transparent; color: var(--text-2); box-shadow: inset 0 0 0 1px var(--hair); }
+
+/* Карточка — лист бумаги с волоском по краю, без теней */
+.card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+}
+
+/* Строка заявки в канбане: при наведении слева появляется акцентный штрих */
+.request-card {
+  position: relative;
+  transition: background-color 0.2s;
+}
+.request-card::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.request-card:hover {
+  background: var(--row-hover);
+}
+.request-card:hover::before {
+  transform: scaleY(1);
 }
 
 .btn-primary {
-  background: #2f6fed;
-  color: white;
-  border-radius: 8px;
-  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 2px;
+  padding: 10px 18px;
   font-weight: 600;
   font-size: 14px;
-  transition: opacity 0.15s;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s;
 }
-.btn-primary:hover { opacity: 0.9; }
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary:hover {
+  background: var(--accent);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 
 .btn-secondary {
-  background: #eef1f6;
-  color: #1c2333;
-  border-radius: 8px;
-  padding: 8px 16px;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  border-radius: 2px;
+  padding: 9px 17px;
   font-weight: 600;
   font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
 }
-.btn-secondary:hover { background: #e2e5ec; }
+.btn-secondary:hover {
+  background: var(--ink);
+  color: var(--card);
+}
 
 .btn-danger {
-  background: #fdeaea;
-  color: #dc2626;
-  border-radius: 8px;
-  padding: 8px 16px;
+  background: transparent;
+  color: var(--clay-text);
+  box-shadow: inset 0 0 0 1px var(--clay-text);
+  border-radius: 2px;
+  padding: 9px 17px;
   font-weight: 600;
   font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
 }
-.btn-danger:hover { opacity: 0.85; }
-
-.card {
-  background: white;
-  border: 1px solid #e2e5ec;
-  border-radius: 12px;
+.btn-danger:hover {
+  background: var(--clay-text);
+  color: var(--card);
 }
 
+/* Поле — только нижняя линия: так выглядит бумажная форма, а не веб-шаблон */
 .input {
   width: 100%;
-  border: 1px solid #e2e5ec;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 14px;
-  background: white;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  padding: 8px 0;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.input::placeholder {
+  color: var(--text-3);
 }
 .input:focus {
   outline: none;
-  border-color: #2f6fed;
-  box-shadow: 0 0 0 3px #e7f0ff;
+  border-bottom-color: var(--accent);
 }
 .input:disabled {
-  background: #f5f7fb;
-  color: #9aa1b0;
+  color: var(--text-3);
   cursor: not-allowed;
 }
 
-/* Поле в стиле "значение без рамки" — как в карточке клиента на референсных макетах:
-   рамка появляется только в фокусе, в остальное время выглядит как обычный текст. */
+/* Значение без рамки: выглядит как текст, по наведению и фокусу проявляет поле */
 .field-value {
   width: 100%;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 4px 8px;
-  margin: -4px -8px;
-  font-size: 14px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 4px 0;
+  font-size: 15px;
   font-weight: 600;
-  color: #1c2333;
+  color: var(--ink);
   background: transparent;
+  transition: border-color 0.2s;
 }
 .field-value:hover:not(:disabled) {
-  background: #f5f7fb;
+  border-bottom-color: var(--hair);
 }
 .field-value:focus {
   outline: none;
-  border-color: #2f6fed;
-  background: white;
-  box-shadow: 0 0 0 3px #e7f0ff;
+  border-bottom-color: var(--accent);
 }
 .field-value:disabled {
-  color: #9aa1b0;
+  color: var(--text-3);
   cursor: not-allowed;
 }
 
-/* Выпадающий список, оформленный как цветная пилюля (статус / источник рекламы) */
+/* Выпадающий список статуса/источника — тот же язык, что и метки */
 .pill-select {
   appearance: none;
-  border: none;
-  border-radius: 9999px;
-  padding: 4px 28px 4px 12px;
+  border: 0;
+  border-radius: 2px;
+  padding: 3px 26px 3px 9px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235E5B52' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 9px center;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  background-color: var(--card);
 }
 .pill-select:disabled {
   cursor: not-allowed;
@@ -130,9 +268,9 @@ body {
 }
 
 label.field-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: #6b7280;
-  margin-bottom: 4px;
+  color: var(--text-2);
+  margin-bottom: 6px;
   display: block;
 }

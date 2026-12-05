@@ -81,39 +81,39 @@ export default function AdReportsPage() {
                   {reports.reduce((s, r) => s + r.promotersCount, 0)}
                 </p>
               </div>
-              <div className="card p-4" style={{ backgroundColor: "#E7F0FF", borderColor: "transparent" }}>
+              <div className="card p-4" style={{ backgroundColor: "var(--accent-soft)", borderColor: "transparent" }}>
                 <p className="text-xs font-medium uppercase tracking-wide text-accent">Выдано листовок</p>
                 <p className="mt-1 text-xl font-semibold text-accent">
                   {reports.reduce((s, r) => s + r.flyersIssued, 0)}
                 </p>
               </div>
-              <div className="card p-4" style={{ backgroundColor: "#FFF4DE", borderColor: "transparent" }}>
+              <div className="card p-4" style={{ backgroundColor: "var(--ochre-bg)", borderColor: "transparent" }}>
                 <p className="text-xs font-medium uppercase tracking-wide text-warning">Разнесено листовок</p>
                 <p className="mt-1 text-xl font-semibold text-warning">
                   {reports.reduce((s, r) => s + r.flyersDistributed, 0)}
                 </p>
               </div>
-              <div className="card p-4" style={{ backgroundColor: "#E7F0FF", borderColor: "transparent" }}>
+              <div className="card p-4" style={{ backgroundColor: "var(--accent-soft)", borderColor: "transparent" }}>
                 <p className="text-xs font-medium uppercase tracking-wide text-accent">Выдано наклеек</p>
                 <p className="mt-1 text-xl font-semibold text-accent">
                   {reports.reduce((s, r) => s + r.stickersIssued, 0)}
                 </p>
               </div>
-              <div className="card p-4" style={{ backgroundColor: "#E9E4FF", borderColor: "transparent" }}>
-                <p className="text-xs font-medium uppercase tracking-wide" style={{ color: "#6D3FE0" }}>
+              <div className="card p-4" style={{ backgroundColor: "var(--plum-bg)", borderColor: "transparent" }}>
+                <p className="text-xs font-medium uppercase tracking-wide" style={{ color: "var(--plum-text)" }}>
                   Разнесено наклеек
                 </p>
-                <p className="mt-1 text-xl font-semibold" style={{ color: "#6D3FE0" }}>
+                <p className="mt-1 text-xl font-semibold" style={{ color: "var(--plum-text)" }}>
                   {reports.reduce((s, r) => s + r.stickersDistributed, 0)}
                 </p>
               </div>
-              <div className="card p-4" style={{ backgroundColor: "#E7F0FF", borderColor: "transparent" }}>
+              <div className="card p-4" style={{ backgroundColor: "var(--accent-soft)", borderColor: "transparent" }}>
                 <p className="text-xs font-medium uppercase tracking-wide text-accent">Выдано расклеек</p>
                 <p className="mt-1 text-xl font-semibold text-accent">
                   {reports.reduce((s, r) => s + r.postersIssued, 0)}
                 </p>
               </div>
-              <div className="card p-4" style={{ backgroundColor: "#E5F8EE", borderColor: "transparent" }}>
+              <div className="card p-4" style={{ backgroundColor: "var(--moss-bg)", borderColor: "transparent" }}>
                 <p className="text-xs font-medium uppercase tracking-wide text-success">Разнесено расклеек</p>
                 <p className="mt-1 text-xl font-semibold text-success">
                   {reports.reduce((s, r) => s + r.postersDistributed, 0)}

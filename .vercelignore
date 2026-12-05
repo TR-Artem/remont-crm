@@ -1,0 +1,11 @@
+# Vercel CLI игнорирует только этот файл, а не .gitignore — без него в деплой уезжают
+# локальные .env с NEXTAUTH_URL=http://localhost:3000 и секретами. Именно из-за этого
+# на preview после входа Auth.js редиректил на localhost и кнопки «не работали».
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Не отправлять на сборку то, что не нужно приложению
+docs/screenshots
+public/uploads
