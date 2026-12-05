@@ -13,6 +13,7 @@ const config: Config = {
         ink: "var(--ink)",
         paper: "var(--paper)",
         hair: "var(--hair)",
+        "row-hover": "var(--row-hover)",
         sidebar: {
           DEFAULT: "var(--ink)",
           card: "var(--card)",

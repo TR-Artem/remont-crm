@@ -37,20 +37,32 @@ export default function Sidebar({ role, userName }: { role: Role; userName: stri
       <ol className="border-t border-hair">
         {items.map((item, index) => {
           const active = pathname === item.href || pathname.startsWith(item.href + "/");
+          const isRequests = item.href === "/requests";
           return (
             <li key={item.href} className="border-b border-hair">
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
                 aria-current={active ? "page" : undefined}
-                className={`group flex items-baseline gap-4 py-3 text-[15px] ${
-                  active ? "font-semibold text-ink" : "text-text-secondary hover:text-ink"
+                className={`group -mx-3 flex items-baseline gap-4 px-3 py-3 text-[15px] transition-colors ${
+                  active
+                    ? "bg-accent-light font-semibold text-accent"
+                    : "text-text-secondary hover:bg-row-hover hover:text-ink"
                 }`}
               >
-                <span className="font-display text-xs tabular text-text-muted">
+                <span
+                  className={`font-display text-xs tabular ${
+                    isRequests || active ? "font-semibold text-accent" : "text-text-muted"
+                  }`}
+                >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className={`link-ink ${active ? "text-ink" : ""}`}>{item.label}</span>
+                <span className={`link-ink ${active ? "text-accent" : ""} ${isRequests && !active ? "text-accent" : ""}`}>
+                  {item.label}
+                </span>
+                {isRequests && (
+                  <span aria-hidden className="ml-auto h-2 w-2 self-center rounded-[2px] bg-accent" />
+                )}
               </Link>
             </li>
           );
