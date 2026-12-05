@@ -23,6 +23,12 @@ export default function Sidebar({ role, userName }: { role: Role; userName: stri
   const [open, setOpen] = useState(false);
   const items = ALL_ITEMS.filter((i) => i.roles.includes(role));
 
+  // Подсвечиваем только самый точный раздел: /requests/analytics не должен
+  // заодно подсвечивать «Заявки», хотя путь и начинается с /requests.
+  const activeHref = items
+    .filter((i) => pathname === i.href || pathname.startsWith(i.href + "/"))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
   const brand = (
     <div className="flex items-baseline gap-3">
       <Link href="/requests" className="font-display text-2xl italic leading-none tracking-[-0.02em] text-ink">
@@ -36,7 +42,7 @@ export default function Sidebar({ role, userName }: { role: Role; userName: stri
     <nav aria-label="Разделы" className="mt-10">
       <ol className="border-t border-hair">
         {items.map((item, index) => {
-          const active = pathname === item.href || pathname.startsWith(item.href + "/");
+          const active = item.href === activeHref;
           return (
             <li key={item.href} className="relative border-b border-hair">
               {active && (
