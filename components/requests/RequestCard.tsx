@@ -21,45 +21,29 @@ export default function RequestCard({
     <div
       onClick={onClick}
       {...dragHandleProps}
-      className="card cursor-pointer p-3 transition-shadow hover:border-accent/40 hover:shadow-sm"
+      className="card request-card cursor-pointer px-4 py-3.5"
     >
-      <p className="text-sm font-semibold text-text">{request.clientName}</p>
+      <p className="font-display text-[17px] leading-snug tracking-[-0.01em] text-ink">{request.clientName}</p>
 
       {isRefused ? (
-        <p className="mt-0.5 text-xs text-text-muted">{request.refusalReason ?? "Причина не указана"}</p>
+        <p className="mt-1 text-xs text-text-secondary">{request.refusalReason ?? "Причина не указана"}</p>
       ) : (
         <>
-          <p className="mt-0.5 text-xs text-text-secondary">{request.address}</p>
-          <p className="mt-1 truncate text-xs text-text-muted">{request.reason}</p>
+          <p className="mt-1 text-xs text-text-secondary">{request.address}</p>
+          <p className="mt-2 line-clamp-2 text-[13px] leading-snug text-text">{request.reason}</p>
         </>
       )}
 
-      <div className="mt-2 flex flex-wrap gap-1">
-        {isWaiting && (
-          <span className="pill" style={{ backgroundColor: "#F0F1F4", color: "#6B7280" }}>
-            {formatElapsed(new Date(request.createdAt))}
-          </span>
-        )}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {isWaiting && <span className="pill tone-neutral tabular">{formatElapsed(new Date(request.createdAt))}</span>}
         {request.assignedMaster && !isRefused && (
-          <span className="pill" style={{ backgroundColor: "#E9E4FF", color: "#6D3FE0" }}>
-            Мастер: {request.assignedMaster.name}
-          </span>
+          <span className="pill tone-outline">Мастер · {request.assignedMaster.name}</span>
         )}
-        {request.status === "in_progress_complex" && (
-          <span className="pill" style={{ backgroundColor: "#FFF4DE", color: "#B8860B" }}>
-            Требует СД
-          </span>
-        )}
+        {request.status === "in_progress_complex" && <span className="pill tone-plum">Требует СД</span>}
         {isDone && request.amountRecorded !== null && (
-          <span className="pill" style={{ backgroundColor: "#E5F8EE", color: "#1CA05C" }}>
-            {request.amountRecorded.toLocaleString("ru-RU")} ₽
-          </span>
+          <span className="pill tone-moss tabular">{request.amountRecorded.toLocaleString("ru-RU")} ₽</span>
         )}
-        {isRefused && (
-          <span className="pill" style={{ backgroundColor: "#FDEAEA", color: "#DC2626" }}>
-            Закрыто
-          </span>
-        )}
+        {isRefused && <span className="pill tone-clay">Закрыто</span>}
       </div>
     </div>
   );

@@ -1,128 +1,217 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
-:root {
-  --background: #f5f7fb;
-  --foreground: #1c2333;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-literata);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #f3eee4;
+  color: #1f2421;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+::selection {
+  background: #2f5d4e;
+  color: #fbf8f2;
+}
+
+:focus-visible {
+  outline: 2px solid #2f5d4e;
+  outline-offset: 3px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Подпись над заголовком: мелкие заглавные с разреженной буквой, как в журнальной рубрике */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8e8a7e;
+}
+
+/* Подчёркивание, которое «вытягивается» слева направо при наведении */
+.link-ink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+}
+.link-ink:hover {
+  background-size: 100% 1px;
+}
+
+/* Метка: текст с квадратной точкой, без заливки-пилюли */
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
-  border-radius: 9999px;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 2px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
+  letter-spacing: 0.005em;
+}
+
+.tone-neutral { background: #eae4d8; color: #5e5b52; }
+.tone-ochre { background: #f5ead0; color: #7a5410; }
+.tone-spruce { background: #e3ebe4; color: #2f5d4e; }
+.tone-slate { background: #e4eaf0; color: #3e566e; }
+.tone-plum { background: #eee3ec; color: #6b4062; }
+.tone-clay { background: #f4e1d9; color: #a4402a; }
+.tone-moss { background: #e6edd9; color: #4a6b2f; }
+.tone-outline { background: transparent; color: #5e5b52; box-shadow: inset 0 0 0 1px #d8cfbe; }
+
+/* Карточка — лист бумаги с волоском по краю, без теней */
+.card {
+  background: #fbf8f2;
+  border: 1px solid #d8cfbe;
+  border-radius: 2px;
+}
+
+/* Строка заявки в канбане: при наведении слева появляется акцентный штрих */
+.request-card {
+  position: relative;
+  transition: background-color 0.2s;
+}
+.request-card::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: #2f5d4e;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.request-card:hover {
+  background: #f6f1e7;
+}
+.request-card:hover::before {
+  transform: scaleY(1);
 }
 
 .btn-primary {
-  background: #2f6fed;
-  color: white;
-  border-radius: 8px;
-  padding: 8px 16px;
+  background: #1f2421;
+  color: #fbf8f2;
+  border-radius: 2px;
+  padding: 10px 18px;
   font-weight: 600;
   font-size: 14px;
-  transition: opacity 0.15s;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s;
 }
-.btn-primary:hover { opacity: 0.9; }
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary:hover {
+  background: #2f5d4e;
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 
 .btn-secondary {
-  background: #eef1f6;
-  color: #1c2333;
-  border-radius: 8px;
-  padding: 8px 16px;
+  background: transparent;
+  color: #1f2421;
+  box-shadow: inset 0 0 0 1px #1f2421;
+  border-radius: 2px;
+  padding: 9px 17px;
   font-weight: 600;
   font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
 }
-.btn-secondary:hover { background: #e2e5ec; }
+.btn-secondary:hover {
+  background: #1f2421;
+  color: #fbf8f2;
+}
 
 .btn-danger {
-  background: #fdeaea;
-  color: #dc2626;
-  border-radius: 8px;
-  padding: 8px 16px;
+  background: transparent;
+  color: #a4402a;
+  box-shadow: inset 0 0 0 1px #a4402a;
+  border-radius: 2px;
+  padding: 9px 17px;
   font-weight: 600;
   font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
 }
-.btn-danger:hover { opacity: 0.85; }
-
-.card {
-  background: white;
-  border: 1px solid #e2e5ec;
-  border-radius: 12px;
+.btn-danger:hover {
+  background: #a4402a;
+  color: #fbf8f2;
 }
 
+/* Поле — только нижняя линия: так выглядит бумажная форма, а не веб-шаблон */
 .input {
   width: 100%;
-  border: 1px solid #e2e5ec;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 14px;
-  background: white;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #d8cfbe;
+  border-radius: 0;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #1f2421;
+  transition: border-color 0.2s;
+}
+.input::placeholder {
+  color: #8e8a7e;
 }
 .input:focus {
   outline: none;
-  border-color: #2f6fed;
-  box-shadow: 0 0 0 3px #e7f0ff;
+  border-bottom-color: #2f5d4e;
 }
 .input:disabled {
-  background: #f5f7fb;
-  color: #9aa1b0;
+  color: #8e8a7e;
   cursor: not-allowed;
 }
 
-/* Поле в стиле "значение без рамки" — как в карточке клиента на референсных макетах:
-   рамка появляется только в фокусе, в остальное время выглядит как обычный текст. */
+/* Значение без рамки: выглядит как текст, по наведению и фокусу проявляет поле */
 .field-value {
   width: 100%;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 4px 8px;
-  margin: -4px -8px;
-  font-size: 14px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 4px 0;
+  font-size: 15px;
   font-weight: 600;
-  color: #1c2333;
+  color: #1f2421;
   background: transparent;
+  transition: border-color 0.2s;
 }
 .field-value:hover:not(:disabled) {
-  background: #f5f7fb;
+  border-bottom-color: #d8cfbe;
 }
 .field-value:focus {
   outline: none;
-  border-color: #2f6fed;
-  background: white;
-  box-shadow: 0 0 0 3px #e7f0ff;
+  border-bottom-color: #2f5d4e;
 }
 .field-value:disabled {
-  color: #9aa1b0;
+  color: #8e8a7e;
   cursor: not-allowed;
 }
 
-/* Выпадающий список, оформленный как цветная пилюля (статус / источник рекламы) */
+/* Выпадающий список статуса/источника — тот же язык, что и метки */
 .pill-select {
   appearance: none;
-  border: none;
-  border-radius: 9999px;
-  padding: 4px 28px 4px 12px;
+  border: 0;
+  border-radius: 2px;
+  padding: 3px 26px 3px 9px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235E5B52' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 9px center;
+  box-shadow: inset 0 0 0 1px #d8cfbe;
+  background-color: #fbf8f2;
 }
 .pill-select:disabled {
   cursor: not-allowed;
@@ -130,9 +219,9 @@ body {
 }
 
 label.field-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: #6b7280;
-  margin-bottom: 4px;
+  color: #5e5b52;
+  margin-bottom: 6px;
   display: block;
 }

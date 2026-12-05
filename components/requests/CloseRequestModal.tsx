@@ -103,8 +103,8 @@ export default function CloseRequestModal({
             className="flex-1 rounded-btn border px-3 py-2 text-sm font-semibold transition-colors"
             style={
               closeStatus === "done"
-                ? { backgroundColor: "#E5F8EE", color: "#1CA05C", borderColor: "#1CA05C" }
-                : { backgroundColor: "white", color: "#6B7280", borderColor: "#E2E5EC" }
+                ? { backgroundColor: "#E6EDD9", color: "#4A6B2F", borderColor: "#4A6B2F" }
+                : { backgroundColor: "#FBF8F2", color: "#5E5B52", borderColor: "#D8CFBE" }
             }
           >
             ✓ Готово
@@ -115,8 +115,8 @@ export default function CloseRequestModal({
             className="flex-1 rounded-btn border px-3 py-2 text-sm font-semibold transition-colors"
             style={
               closeStatus === "refused"
-                ? { backgroundColor: "#FDEAEA", color: "#DC2626", borderColor: "#DC2626" }
-                : { backgroundColor: "white", color: "#6B7280", borderColor: "#E2E5EC" }
+                ? { backgroundColor: "#F4E1D9", color: "#A4402A", borderColor: "#A4402A" }
+                : { backgroundColor: "#FBF8F2", color: "#5E5B52", borderColor: "#D8CFBE" }
             }
           >
             или «Отказ»
@@ -151,7 +151,7 @@ export default function CloseRequestModal({
           {amountNum > 0 && (
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div className="rounded-btn bg-success-light p-2 text-success">В кассу (фирма): {companyShare} ₽</div>
-              <div className="rounded-btn p-2" style={{ backgroundColor: "#E9E4FF", color: "#6D3FE0" }}>
+              <div className="rounded-btn p-2" style={{ backgroundColor: "#EEE3EC", color: "#6B4062" }}>
                 Мастеру: {masterShare} ₽
               </div>
             </div>
@@ -174,7 +174,7 @@ export default function CloseRequestModal({
                   <button
                     type="button"
                     onClick={() => setFiles((prev) => prev.filter((_, index) => index !== i))}
-                    className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-danger text-xs text-white"
+                    className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-[2px] bg-danger text-xs text-surface-card"
                     title="Убрать фото"
                   >
                     ×

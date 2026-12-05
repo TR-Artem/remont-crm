@@ -97,7 +97,7 @@ export default function AccountingPage() {
             </div>
             <div className="card p-4">
               <p className="text-xs text-text-secondary">Зарплаты мастеров</p>
-              <p className="mt-1 text-xl font-semibold" style={{ color: "#6D3FE0" }}>
+              <p className="mt-1 text-xl font-semibold" style={{ color: "#6B4062" }}>
                 {totals.salary} ₽
               </p>
             </div>
@@ -114,9 +114,9 @@ export default function AccountingPage() {
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="income" fill="#1CA05C" name="Приход" />
-                <Bar dataKey="expense" fill="#DC2626" name="Расход" />
-                <Bar dataKey="salary" fill="#6D3FE0" name="Зарплаты" />
+                <Bar dataKey="income" fill="#4A6B2F" name="Приход" />
+                <Bar dataKey="expense" fill="#A4402A" name="Расход" />
+                <Bar dataKey="salary" fill="#6B4062" name="Зарплаты" />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -150,7 +150,7 @@ export default function ClientCardModal({
                 expiredLabel="Окно на правку истекло"
               />
             ) : (
-              <span className="pill" style={{ backgroundColor: "#F0F1F4", color: "#6B7280" }}>
+              <span className="pill" style={{ backgroundColor: "#EAE4D8", color: "#5E5B52" }}>
                 Правка недоступна
               </span>
             )
@@ -266,7 +266,7 @@ export default function ClientCardModal({
           <label className="field-label">По какой рекламе звонят</label>
           <select
             className="pill-select"
-            style={{ backgroundColor: "#FFF4DE", color: "#B8860B" }}
+            style={{ backgroundColor: "#F5EAD0", color: "#9A6A14" }}
             value={sourceId}
             onChange={(e) => setSourceId(e.target.value)}
             disabled={!canEditSource}

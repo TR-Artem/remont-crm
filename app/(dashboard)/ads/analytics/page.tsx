@@ -22,7 +22,7 @@ interface AnalyticsData {
   worst: RankingItem | null;
 }
 
-const PIE_COLORS = ["#2F6FED", "#6D3FE0", "#1CA05C", "#B8860B", "#DC2626", "#9AA1B0", "#2F6FED"];
+const PIE_COLORS = ["#2F5D4E", "#6B4062", "#4A6B2F", "#9A6A14", "#A4402A", "#8E8A7E", "#2F5D4E"];
 
 export default function AdsAnalyticsPage() {
   const { data: session } = useSession();
@@ -98,9 +98,9 @@ export default function AdsAnalyticsPage() {
                   <div key={r.id}>
                     <p className="mb-1 text-sm text-text">{r.name}</p>
                     <div className="flex items-center gap-2">
-                      <div className="h-3 flex-1 rounded-full bg-surface">
+                      <div className="h-3 flex-1 rounded-[2px] bg-surface">
                         <div
-                          className="h-3 rounded-full"
+                          className="h-3 rounded-[2px]"
                           style={{
                             width: `${(r.calls / maxCalls) * 100}%`,
                             backgroundColor: PIE_COLORS[i % PIE_COLORS.length],
@@ -136,7 +136,7 @@ export default function AdsAnalyticsPage() {
                   {data.ranking.map((r, i) => (
                     <li key={r.id} className="flex items-center gap-1.5">
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
                         style={{ backgroundColor: PIE_COLORS[i % PIE_COLORS.length] }}
                       />
                       <span className="text-text-secondary">
@@ -210,8 +210,8 @@ function StatCard({
   sub?: string;
   accent?: "success" | "danger";
 }) {
-  const color = accent === "success" ? "#1CA05C" : accent === "danger" ? "#DC2626" : "#1C2333";
-  const bg = accent === "success" ? "#E5F8EE" : accent === "danger" ? "#FDEAEA" : undefined;
+  const color = accent === "success" ? "#4A6B2F" : accent === "danger" ? "#A4402A" : "#1F2421";
+  const bg = accent === "success" ? "#E6EDD9" : accent === "danger" ? "#F4E1D9" : undefined;
   return (
     <div className="card p-4" style={bg ? { backgroundColor: bg, borderColor: "transparent" } : undefined}>
       <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">{label}</p>

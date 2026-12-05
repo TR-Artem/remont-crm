@@ -15,16 +15,19 @@ export default function Modal({
 }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4">
       <div
-        className={`max-h-[90vh] w-full overflow-y-auto rounded-card bg-white p-6 shadow-xl ${
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={`max-h-[90vh] w-full overflow-y-auto border border-hair bg-surface-card p-6 md:p-8 ${
           wide ? "max-w-2xl" : "max-w-md"
         }`}
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-text">{title}</h2>
-          <button onClick={onClose} className="text-text-muted hover:text-text text-xl leading-none">
-            ×
+        <div className="mb-6 flex items-start justify-between gap-4 border-b border-hair pb-4">
+          <h2 className="font-display text-2xl leading-tight tracking-[-0.02em] text-ink">{title}</h2>
+          <button onClick={onClose} className="link-ink shrink-0 pt-1.5 text-sm text-text-secondary hover:text-ink">
+            Закрыть
           </button>
         </div>
         {children}

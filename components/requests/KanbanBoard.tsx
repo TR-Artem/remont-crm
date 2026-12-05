@@ -42,16 +42,22 @@ export default function KanbanBoard({
 
   return (
     <DragDropContext onDragEnd={handleDragEnd}>
-      <div className="flex gap-4 overflow-x-auto pb-4">
+      <div className="flex overflow-x-auto pb-4">
         {STATUSES.map((status) => (
           <Droppable droppableId={status} key={status}>
             {(provided) => (
-              <div ref={provided.innerRef} {...provided.droppableProps} className="flex w-72 shrink-0 flex-col">
-                <div className="mb-2 flex items-center justify-between px-1">
-                  <h3 className="text-sm font-semibold text-text-secondary">{STATUS_LABELS[status]}</h3>
-                  <span className="text-xs text-text-muted">{byStatus.get(status)?.length ?? 0}</span>
+              <div
+                ref={provided.innerRef}
+                {...provided.droppableProps}
+                className="flex w-72 shrink-0 flex-col border-l border-hair px-4 first:border-l-0 first:pl-0"
+              >
+                <div className="mb-4 flex items-baseline justify-between border-b border-ink pb-2">
+                  <h3 className="font-display text-lg tracking-[-0.01em] text-ink">{STATUS_LABELS[status]}</h3>
+                  <span className="font-display text-lg tabular text-text-muted">
+                    {String(byStatus.get(status)?.length ?? 0).padStart(2, "0")}
+                  </span>
                 </div>
-                <div className="flex min-h-[100px] flex-1 flex-col gap-2 rounded-card bg-surface-border/20 p-2">
+                <div className="flex min-h-[100px] flex-1 flex-col gap-2.5">
                   {byStatus.get(status)?.map((req, index) => (
                     <Draggable draggableId={req.id} index={index} key={req.id} isDragDisabled={!canMoveStatus}>
                       {(dragProvided) => (

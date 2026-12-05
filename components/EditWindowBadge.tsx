@@ -34,8 +34,8 @@ export default function EditWindowBadge({
       className="pill"
       style={
         expired
-          ? { backgroundColor: "#FDEAEA", color: "#DC2626" }
-          : { backgroundColor: "#FFF4DE", color: "#B8860B" }
+          ? { backgroundColor: "#F4E1D9", color: "#A4402A" }
+          : { backgroundColor: "#F5EAD0", color: "#9A6A14" }
       }
       title={expired ? "Прошло более установленного времени с момента создания/закрытия" : undefined}
     >
