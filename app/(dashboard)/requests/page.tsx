@@ -105,7 +105,7 @@ export default function RequestsPage() {
         />
       )}
 
-      <Modal open={showCreate} onClose={() => setShowCreate(false)} title="Новая заявка" wide>
+      {showCreate && (
         <ClientCardModal
           request={null}
           sources={sources}
@@ -116,25 +116,23 @@ export default function RequestsPage() {
           onRequestCloseFlow={() => {}}
           onRequestDelete={() => {}}
         />
-      </Modal>
+      )}
 
-      <Modal open={!!selected} onClose={() => setSelected(null)} title="Карточка клиента" wide>
-        {selected && (
-          <ClientCardModal
-            request={selected}
-            sources={sources}
-            masters={masters}
-            role={role}
-            onClose={() => setSelected(null)}
-            onSaved={load}
-            onRequestCloseFlow={(req) => {
-              setSelected(null);
-              setCloseFlow({ req });
-            }}
-            onRequestDelete={handleDelete}
-          />
-        )}
-      </Modal>
+      {selected && (
+        <ClientCardModal
+          request={selected}
+          sources={sources}
+          masters={masters}
+          role={role}
+          onClose={() => setSelected(null)}
+          onSaved={load}
+          onRequestCloseFlow={(req) => {
+            setSelected(null);
+            setCloseFlow({ req });
+          }}
+          onRequestDelete={handleDelete}
+        />
+      )}
 
       <Modal open={!!closeFlow} onClose={() => setCloseFlow(null)} title="Закрытие заявки">
         {closeFlow && (
